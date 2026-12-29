@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kasal, Polygamy, Diborsyo at Online Dating 2000–2026</title>
+<meta name="claude:search" content="Reference page with world population estimates for each year from 2000 to 2026, polygamy and divorce status by country, a timeline of major online dating apps and their founders, and online dating safety notes, with voice narration and sound effects.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f4ef;--fg:#1d1b19;--card:#ffffff;--ac:#6b2a8a;--line:#0000001f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110f14;--fg:#f2eef5;--card:#1c1922;--ac:#d28cff;--line:#ffffff24}}
+:root[data-theme="dark"]{--bg:#110f14;--fg:#f2eef5;--card:#1c1922;--ac:#d28cff;--line:#ffffff24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+header,main,footer{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.4rem,4vw,2rem);margin:.3em 0;font-weight:700}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom-width:2px}
+[hidden]{display:none!important}
+li{margin:10px 0}
+footer{font-size:.82rem;opacity:.8;border-top:1px solid var(--line);margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kasal, Polygamy, Diborsyo at Online Dating</h1>
+  <div class="ctl">
+    <select id="voice"><option value="ai">AI voice</option><option value="asian">Asian voice</option><option value="doom">Dr. Doom-style voice</option></select>
+    <button id="narrate">🔊 Narrate</button>
+    <button id="music">🎵 Music: off</button>
+  </div>
+</header>
+<main>
+  <nav>
+    <button class="on">2000–2026</button>
+    <button>Polygamy at Diborsyo</button>
+    <button>Online Dating Safety</button>
+  </nav>
+  <section id="s0"><div class="scroll"><table>
+    <thead><tr><th>Taon</th><th>Populasyon ng mundo (tinatayang)</th><th>Dating app milestone</th><th>Kasal / Diborsyo</th></tr></thead>
+    <tbody id="rows"></tbody></table></div></section>
+  <section id="s1" hidden><div class="scroll"><table>
+    <thead><tr><th>Bansa</th><th>Polygamy</th><th>Diborsyo</th></tr></thead>
+    <tbody id="poly"></tbody></table></div></section>
+  <section id="s2" hidden><ul id="safe"></ul></section>
+</main>
+<footer>
+  <p>Ang populasyon ay tinatayang (UN-style estimates), hindi eksaktong census. Ang legal status ay pangkalahatang buod lang at nagbabago; i-verify sa opisyal na batas bago gamitin sa desisyon. Hindi ako naglagay ng bilang ng kasal at diborsyo kada bansa kada taon dahil hindi ko ito ma-verify. Puwede mong ilagay ang verified na numero sa MARRIAGE sa script.</p>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const POP=[6.15,6.23,6.31,6.39,6.47,6.55,6.63,6.71,6.79,6.87,6.96,7.04,7.13,7.21,7.30,7.38,7.46,7.55,7.63,7.71,7.79,7.87,7.95,8.02,8.09,8.16,8.23];
+const MS={2000:'eHarmony (Neil Clark Warren)',2002:'Friendster (Jonathan Abrams)',2004:'OkCupid (Chris Coyne, Sam Yagan, Max Krohn, Christian Rudder)',2006:'Badoo (Andrey Andreev)',2009:'Grindr (Joel Simkhai)',2012:'Tinder (Sean Rad, Justin Mateen, Jonathan Badeen, Joe Munoz) at Hinge (Justin McLeod)',2014:'Bumble (Whitney Wolfe Herd)',2019:'Facebook Dating (Meta)'};
+const MARRIAGE={}; // halimbawa: {2000:{kasal:'…',diborsyo:'…'}}
+const POLY=[
+['Saudi Arabia','Pinapayagan, hanggang 4 asawa, may kondisyon','Legal'],
+['United Arab Emirates','Pinapayagan, may pahintulot ng korte','Legal'],
+['Qatar','Pinapayagan para sa Muslim, may kondisyon','Legal'],
+['Kuwait','Pinapayagan para sa Muslim, may kondisyon','Legal'],
+['Oman','Pinapayagan para sa Muslim, may kondisyon','Legal'],
+['Iran','Pinapayagan, may pahintulot ng korte','Legal'],
+['Pakistan','Pinapayagan, may pahintulot ng arbitration council','Legal'],
+['Indonesia','Pinapayagan para sa Muslim, may pahintulot ng korte','Legal'],
+['Malaysia','Pinapayagan para sa Muslim, may pahintulot ng korte','Legal'],
+['Morocco','Pinapayagan, mahigpit na kondisyon','Legal'],
+['Nigeria','Depende sa batas: customary at Islamic law sa maraming estado','Legal'],
+['India','Bawal sa pangkalahatang batas; Muslim personal law ang pinapayagan','Legal'],
+['Tunisia','Bawal','Legal'],
+['Turkey','Bawal (krimen)','Legal'],
+['China','Bawal (bigamy ay krimen)','Legal'],
+['Japan','Bawal (bigamy ay krimen)','Legal'],
+['Philippines','Bawal sa pangkalahatan (bigamy ay krimen); pinapayagan sa Muslim Filipino sa ilalim ng Code of Muslim Personal Laws','Hindi legal sa pangkalahatan (may annulment at legal separation); may divorce ang Muslim Filipino'],
+['United States','Bawal (bigamy ay krimen sa lahat ng estado)','Legal'],
+['United Kingdom','Bawal (bigamy ay krimen)','Legal'],
+['France','Bawal','Legal'],
+['Brazil','Bawal','Legal'],
+['Malta','Bawal','Legal mula 2011'],
+['Chile','Bawal','Legal mula 2004']
+];
+const SAFE=[
+['Romance scam','May dahilan palagi para humingi ng pera, gift card, o crypto. Huwag magpadala ng pera sa taong hindi mo pa nakikilala nang personal.'],
+['Catfishing','Pekeng profile o ninakaw na litrato. I-reverse image search ang picture at humingi ng live video call bago magtiwala.'],
+['Sex work at exploitation','Mag-ingat sa alok na may bayad o escort na agad humihingi ng bayad. Madalas itong gamit sa scam, blackmail, o human trafficking.'],
+['Pisikal na kaligtasan','Makipagkita sa public na lugar, gamitin ang sariling transport, at ipaalam sa kaibigan kung nasaan ka at kanino ka kasama.'],
+['Lokohan at third party','Ang anumang relasyon, monogamous man o polyamorous, ay dapat consensual at honest. Ang pagtataksil at panlilinlang ay problema sa relasyon, kaya mahalaga ang bukas na usapan at malinaw na boundaries.']
+];
+$('rows').innerHTML=POP.map((p,i)=>{const y=2000+i,m=MARRIAGE[y];return `<tr><td>${y}</td><td>${p.toFixed(2)} bilyon</td><td>${MS[y]||'—'}</td><td>${m?`${m.kasal} kasal / ${m.diborsyo} diborsyo`:'Wala pang verified na data'}</td></tr>`}).join('');
+$('poly').innerHTML=POLY.map(([c,p,d])=>`<tr><td>${c}</td><td>${p}</td><td>${d}</td></tr>`).join('');
+$('safe').innerHTML=SAFE.map(([t,d])=>`<li><b>${t}:</b> ${d}</li>`).join('');
+
+// Sound effects at narration
+let ac,mt=null,cur=0;
+const actx=()=>{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+function tone(f,dur,vol=.2,type='sine',to){const c=actx(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime);if(to)o.frequency.exponentialRampToValueAtTime(to,c.currentTime+dur);g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+dur);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+dur)}
+function speak(text,lang,pitch,rate){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.pitch=pitch;u.rate=rate;const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang===lang)||vs.find(v=>v.lang.startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}
+const NARR=[
+ ['Population and dating app timeline, 2000 to 2026.','人口与约会应用','Behold. Two thousand to twenty twenty six.'],
+ ['Polygamy and divorce laws by country.','一夫多妻与离婚法','Behold. The laws of marriage.'],
+ ['Online dating safety. Watch for scams, catfishing, and danger.','网络约会安全','Beware. Scams. Catfishing. Danger.']
+];
+$('narrate').onclick=()=>{actx();const [en,zh,doom]=NARR[cur];const v=$('voice').value;
+  if(v==='ai')speak(en,'en-US',1,1.05);
+  if(v==='asian')speak(zh,'zh-CN',1.2,.95);
+  if(v==='doom'){tone(90,.6,.3,'sawtooth',45);speak(doom,'en-GB',.25,.7)}};
+$('music').onclick=()=>{actx();if(mt){clearInterval(mt);mt=null;$('music').textContent='🎵 Music: off'}else{const N=[262,330,392,523,392,330];let k=0;mt=setInterval(()=>tone(N[k++%N.length],.35,.06,'triangle'),380);$('music').textContent='🎵 Music: on'}};
+
+// Tab switch na may tunog
+const btns=[...document.querySelectorAll('nav button')];
+function tab(i){cur=i;btns.forEach((b,j)=>b.classList.toggle('on',j===i));['s0','s1','s2'].forEach((id,j)=>$(id).hidden=j!==i);actx();tone(520+i*140,.15,.15,'triangle')}
+btns.forEach((b,i)=>b.onclick=()=>tab(i));
+</script>
+</body>
+</html>
